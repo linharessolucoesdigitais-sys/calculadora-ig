@@ -76,6 +76,12 @@
         const erros = (r.erros || []).map(e => `<div class="erro">${esc(e)}</div>`).join("");
         ultimo = r;
         $("copiar").disabled = !r.escolha;
+        // coluna "Datas" da tabela das janelas
+        const celulas = document.querySelectorAll(".datas-exame");
+        const jan = r.escolha ? M.janelas(r.resultado.ig, r.exame) : null;
+        celulas.forEach((c, i) => {
+            c.textContent = jan ? `de ${M.dataBR(jan[i].inicio)} a ${M.dataBR(jan[i].fim)}` + (jan[i].situacao === "passou" ? " (encerrada)" : jan[i].situacao === "agora" ? " (em janela agora)" : "") : "—";
+        });
         if (!r.escolha) {
             out.innerHTML = erros + `<p class="vazio">Preencha pelo menos uma das abas para ver a idade gestacional.</p>`;
             return;

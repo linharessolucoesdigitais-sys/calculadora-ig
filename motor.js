@@ -245,9 +245,9 @@
             const dIni = exame + (ini - ig), dFim = exame + (fim - ig), dIdeal = ideal ? exame + (ideal - ig) : null;
             const situacao = ig < ini ? "futuro" : ig <= fim ? "agora" : "passou";
             let texto;
-            if (situacao === "agora") texto = `em janela agora, até ${dataBR(dFim)} (${curto(fim)})` + (ideal && ig < ideal ? `; ideal a partir de ${dataBR(dIdeal)}` : "");
-            else if (situacao === "futuro") texto = `de ${dataBR(dIni)} a ${dataBR(dFim)}` + (ideal ? ` (ideal em ${dataBR(dIdeal)})` : "");
-            else texto = `janela encerrada em ${dataBR(dFim)}`;
+            texto = `de ${dataBR(dIni)} a ${dataBR(dFim)}` +
+                (situacao === "agora" ? " — em janela agora" : situacao === "passou" ? " — janela encerrada" : "") +
+                (ideal && ig < ideal ? ` (ideal em ${dataBR(dIdeal)})` : "");
             return { nome, situacao, inicio: dIni, fim: dFim, ideal: dIdeal, texto, faixa: `${curto(ini)} a ${curto(fim)}` };
         });
     }
