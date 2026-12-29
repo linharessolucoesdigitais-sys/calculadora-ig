@@ -83,7 +83,7 @@
             c.classList.remove("agora", "passou", "futuro");
             if (jan) c.classList.add(jan[i].situacao);
             c.closest("tr").classList.toggle("agora", !!jan && jan[i].situacao === "agora");
-            c.textContent = jan ? `de ${M.dataBR(jan[i].inicio)} a ${M.dataBR(jan[i].fim)}` + (jan[i].situacao === "passou" ? " (encerrada)" : jan[i].situacao === "agora" ? " (em janela agora)" : "") : "—";
+            c.textContent = jan ? `de ${M.dataBR(jan[i].inicio)} a ${M.dataBR(jan[i].fim)}` + (jan[i].situacao === "passou" ? " (após o período recomendado)" : jan[i].situacao === "agora" ? " (em janela agora)" : "") : "—";
         });
         if (!r.escolha) {
             out.innerHTML = erros + `<p class="vazio">Preencha pelo menos uma das abas para ver a idade gestacional.</p>`;
@@ -113,7 +113,7 @@
         }
 
         const exames = M.janelas(R.ig, r.exame);
-        const ROT = { agora: "agora", futuro: "próximo", passou: "passou" };
+        const ROT = { agora: "agora", futuro: "próximo", passou: "após o período" };
         const blocoExames = `<div class="exames"><h3>Exames</h3><ul>${exames.map(x => `<li class="${x.situacao}"><span class="st ${x.situacao}">${ROT[x.situacao]}</span><strong>${esc(x.nome)}</strong> <span class="mut">(${x.faixa})</span><br>${esc(x.texto)}</li>`).join("")}</ul></div>`;
 
         out.innerHTML = erros + blocoExames +

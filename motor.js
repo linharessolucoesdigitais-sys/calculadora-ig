@@ -248,7 +248,7 @@
             const situacao = ig < ini ? "futuro" : ig <= fim ? "agora" : "passou";
             let texto;
             texto = `de ${dataBR(dIni)} a ${dataBR(dFim)}` +
-                (situacao === "agora" ? " — em janela agora" : situacao === "passou" ? " — janela encerrada" : "") +
+                (situacao === "agora" ? " — em janela agora" : situacao === "passou" ? " — após o período recomendado" : "") +
                 (ideal && ig < ideal ? ` (ideal em ${dataBR(dIdeal)})` : "");
             return { nome, situacao, inicio: dIni, fim: dFim, ideal: dIdeal, texto, faixa: `${curto(ini)} a ${curto(fim)}` };
         });
