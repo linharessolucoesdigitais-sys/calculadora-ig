@@ -74,6 +74,8 @@
 
         const out = $("resultado");
         const erros = (r.erros || []).map(e => `<div class="erro">${esc(e)}</div>`).join("");
+        ultimo = r;
+        $("copiar").disabled = !r.escolha;
         if (!r.escolha) {
             out.innerHTML = erros + `<p class="vazio">Preencha pelo menos uma das abas para ver a idade gestacional.</p>`;
             return;
@@ -101,7 +103,11 @@
                 `</tbody></table><p class="mut" style="margin-top:6px">Diferença em dias entre as fontes; verde = dentro da tolerância.</p></details>`;
         }
 
-        out.innerHTML = erros +
+        const exames = M.janelas(R.ig, r.exame);
+        const ROT = { agora: "agora", futuro: "próximo", passou: "passou" };
+        const blocoExames = `<div class="exames"><h3>Exames</h3><ul>${exames.map(x => `<li><span class="st ${x.situacao}">${ROT[x.situacao]}</span><strong>${esc(x.nome)}</strong> <span class="mut">(${x.faixa})</span><br>${esc(x.texto)}</li>`).join("")}</ul></div>`;
+
+        out.innerHTML = erros + blocoExames +
             `<p class="mut" style="margin:0">Idade gestacional no exame de ${M.dataBR(r.exame)}</p>` +
             `<div class="ig-grande">${esc(R.igTexto)}</div>` +
             `<div class="dpp">DPP: ${R.dppTexto} · ${R.trimestre}º trimestre</div>` +
@@ -123,7 +129,23 @@
         abrir("referida");
         mostrar();
     });
-    $("imprimir").addEventListener("click", () => window.print());
+    let ultimo = null;
+    function copiarTexto(t) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+        const a = document.createElement("textarea");
+        a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select();
+        const ok = document.execCommand("copy"); a.remove();
+        return ok ? Promise.resolve() : Promise.reject();
+    }
+    $("copiar").addEventListener("click", () => {
+        const t = M.textoCopia(ultimo);
+        if (!t) return;
+        copiarTexto(t).then(() => { $("copiado").textContent = "Copiado. É só colar no WhatsApp."; },
+            () => { $("copiado").textContent = "Não foi possível copiar."; });
+        clearTimeout(copiarTexto.t);
+        copiarTexto.t = setTimeout(() => { $("copiado").textContent = ""; }, 4000);
+    });
     abrir("referida");
     mostrar();
 })();

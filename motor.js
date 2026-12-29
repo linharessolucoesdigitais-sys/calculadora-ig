@@ -230,7 +230,39 @@
         };
     }
 
-    const api = { calcular, paraDia, paraIso, dataBR, semDias, curto, igPelaCcn, limiteAcog, NOMES };
+    /* ---------- janelas dos exames ----------
+       [nome, início, fim, ideal] em dias de gestação.
+       Morfológico 1º tri: 11s0d–13s6d (CCN 45–84 mm; FMF/ISUOG).
+       Morfológico 2º tri: 20s0d–24s6d, ideal 22 semanas (prática brasileira).
+       Ecocardiograma fetal: 24s0d–28s6d, ideal 26 semanas (prática brasileira). */
+    const EXAMES = [
+        ["Morfológico de 1º trimestre", 77, 13 * 7 + 6, null],
+        ["Morfológico de 2º trimestre", 140, 24 * 7 + 6, 154],
+        ["Ecocardiograma fetal", 168, 28 * 7 + 6, 182]
+    ];
+    function janelas(ig, exame) {
+        return EXAMES.map(([nome, ini, fim, ideal]) => {
+            const dIni = exame + (ini - ig), dFim = exame + (fim - ig), dIdeal = ideal ? exame + (ideal - ig) : null;
+            const situacao = ig < ini ? "futuro" : ig <= fim ? "agora" : "passou";
+            let texto;
+            if (situacao === "agora") texto = `em janela agora, até ${dataBR(dFim)} (${curto(fim)})` + (ideal && ig < ideal ? `; ideal a partir de ${dataBR(dIdeal)}` : "");
+            else if (situacao === "futuro") texto = `de ${dataBR(dIni)} a ${dataBR(dFim)}` + (ideal ? ` (ideal em ${dataBR(dIdeal)})` : "");
+            else texto = `janela encerrada em ${dataBR(dFim)}`;
+            return { nome, situacao, inicio: dIni, fim: dFim, ideal: dIdeal, texto, faixa: `${curto(ini)} a ${curto(fim)}` };
+        });
+    }
+
+    /* texto para colar no WhatsApp (*negrito*) */
+    function textoCopia(r) {
+        if (!r || !r.escolha) return "";
+        const R = r.resultado;
+        return `*Idade gestacional em ${dataBR(r.exame)}:* ${R.igTexto}\n` +
+            `*DPP:* ${R.dppTexto}\n` +
+            `*Datação:* ${R.datacao}\n` +
+            `*Por quê:* ${r.porque.join(" ")}`;
+    }
+
+    const api = { calcular, janelas, textoCopia, EXAMES, paraDia, paraIso, dataBR, semDias, curto, igPelaCcn, limiteAcog, NOMES };
     if (typeof module === "object" && module.exports) module.exports = api;
     else raiz.MotorIG = api;
 })(typeof window !== "undefined" ? window : this);

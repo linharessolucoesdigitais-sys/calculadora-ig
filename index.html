@@ -49,6 +49,13 @@ input[type=checkbox]{accent-color:var(--verde2)}
 .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .btn{border:1px solid var(--line);background:var(--off);color:var(--verde);border-radius:9px;padding:8px 14px;cursor:pointer;font-weight:600}
 .btn:hover{border-color:var(--verde2)}
+.btn.prim{background:var(--verde);color:var(--off);border-color:var(--verde)}.btn.prim:disabled{opacity:.45;cursor:default}
+.copiado{align-self:center;font-size:14px;color:var(--verde2);font-weight:600}
+.exames{background:var(--off);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.exames h3{margin:0 0 6px;font-size:15px}
+.exames ul{list-style:none;margin:0;padding:0}.exames li{padding:6px 0;border-top:1px solid var(--line);font-size:14.5px}.exames li:first-child{border-top:0}
+.exames .st{display:inline-block;min-width:78px;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;margin-right:8px;text-align:center}
+.st.agora{background:var(--verde);color:var(--off)}.st.futuro{background:#fff;color:var(--verde);border:1px solid var(--line)}.st.passou{background:#e6e3da;color:var(--mut)}
 .dica{font-size:14px;color:var(--mut);margin:6px 0 0}
 #resultado{position:sticky;top:12px}
 .vazio{color:var(--mut)}
@@ -76,7 +83,7 @@ footer>div{max-width:1120px;margin:auto}
 footer .simbolo{width:44px;height:44px;float:right;margin:0 0 10px 16px}
 .slogan{color:var(--ouro);font-weight:700;letter-spacing:.04em;margin:16px 0 6px;font-size:13.5px}
 .aviso-legal{opacity:.8;font-size:12.5px;margin:0}
-@media print{.topo,header,.abas,.acoes,#entradas,.info,footer{display:none}.grade{display:block}#resultado{position:static;border:0}}
+
 </style></head>
 <body>
 <div class="topo"><div>
@@ -145,7 +152,7 @@ footer .simbolo{width:44px;height:44px;float:right;margin:0 0 10px 16px}
 
   <div class="acoes">
     <button type="button" class="btn" id="limpar">Limpar tudo</button>
-    <button type="button" class="btn" id="imprimir">Imprimir resultado</button>
+    <button type="button" class="btn prim" id="copiar" disabled>Copiar para o WhatsApp</button><span class="copiado" id="copiado" role="status"></span>
   </div>
 </section>
 
@@ -179,6 +186,16 @@ footer .simbolo{width:44px;height:44px;float:right;margin:0 0 10px 16px}
 <tr><td>28 semanas ou mais</td><td>DBP, CC, CA, CF</td><td>21 dias</td></tr>
 </tbody></table>
 <p class="mut" style="margin-top:8px">Depois de definida no início do pré-natal, a idade gestacional não deve ser mudada por ultrassons posteriores: diferenças na biometria tardia indicam alteração do crescimento, não erro de datação. Quando nenhuma das duas fontes comparadas é o ultrassom, a calculadora considera concordantes as diferenças de até 7 dias.</p>
+
+<h3>Janelas dos exames</h3>
+<table>
+<thead><tr><th>Exame</th><th>Janela</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Morfológico de 1º trimestre</td><td>11 semanas a 13 semanas e 6 dias</td><td>CCN de 45 a 84 mm; inclui translucência nucal e rastreamento de pré-eclâmpsia.</td></tr>
+<tr><td>Morfológico de 2º trimestre</td><td>20 semanas a 24 semanas e 6 dias</td><td>Ideal por volta de 22 semanas.</td></tr>
+<tr><td>Ecocardiograma fetal</td><td>24 semanas a 28 semanas e 6 dias</td><td>Ideal por volta de 26 semanas; em gestações de alto risco pode ser antecipado a partir de 18 semanas.</td></tr>
+</tbody></table>
+<p class="mut" style="margin-top:8px">As datas são calculadas pela idade gestacional escolhida pela calculadora.</p>
 
 <h2 id="siglas">O que significam as siglas</h2>
 <dl>
