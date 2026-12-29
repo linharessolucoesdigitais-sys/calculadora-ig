@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de idade gestacional</title>
+<meta name="description" content="Calcula a idade gestacional em semanas e dias pela idade referida, última consulta, DUM, primeiro ultrassom ou DPP, compara as fontes e diz qual usar no ultrassom, com o motivo.">
+<meta property="og:title" content="Calculadora de idade gestacional">
+<meta property="og:description" content="Compara DUM, primeiro ultrassom, DPP, consulta e idade referida e indica qual usar, pelas regras do ACOG.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://linharessolucoesdigitais-sys.github.io/calculadora-ig/"><meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230f5b66'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EIG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a1c);--ink:light-dark(#13262a,#e6f2f3);--mut:light-dark(#53686c,#a9bec1);--band:light-dark(#0f5b66,#0b3c44);--soft:light-dark(#eef6f7,#172a2e);--line:light-dark(#cfe0e2,#2c4a4f);--ac:light-dark(#0f5b66,#7fd4df);
+--ok:light-dark(#1d6b3c,#8fdcaa);--okb:light-dark(#e2f4e8,#173a24);--no:light-dark(#a3261c,#ff9c92);--nob:light-dark(#fde5e2,#4d1c1a);--amb:light-dark(#fff3cd,#463a12);--ambi:light-dark(#6b4e00,#f3d27a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,Segoe UI,Arial,sans-serif}
+header{background:var(--band);color:#fff;padding:24px 16px 20px}header>*{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.1;margin:0 auto 6px;font-weight:800}
+header p{margin:0 auto;opacity:.92;max-width:1120px}.marca{font-size:13px;opacity:.75;margin-top:8px!important}
+main{max-width:1120px;margin:auto;padding:22px 16px 60px}
+h2{font-size:23px;line-height:1.2;margin:40px 0 10px}h3{font-size:17px;margin:20px 0 6px}
+p{margin:0 0 10px;max-width:75ch}.mut{color:var(--mut);font-size:14px}
+.grade{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.grade{grid-template-columns:1fr}}
+.cartao{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+input,select,button{font:inherit;font-size:16px;color:inherit}
+input[type=date],input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.linha{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}.linha>div{flex:1 1 140px}
+.curto{flex:0 1 120px!important}
+.abas{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 14px}
+.abas button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.abas button[aria-selected=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.abas .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(127,127,127,.2);font-size:12px}
+.abas button.preenchida .num{background:var(--ok);color:#fff}
+.painel[hidden]{display:none}
+.checks label{font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.checks input{margin-top:5px}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn.prim{background:var(--band);color:#fff;border-color:var(--band)}
+.dica{font-size:14px;color:var(--mut);margin:6px 0 0}
+/* resultado */
+#resultado{position:sticky;top:12px}
+.vazio{color:var(--mut)}
+.ig-grande{font-size:clamp(30px,5vw,42px);font-weight:800;line-height:1.05;color:var(--ac)}
+.dpp{font-size:18px;font-weight:600;margin:4px 0 10px}
+.datacao{display:inline-block;background:var(--soft);border-radius:8px;padding:4px 10px;font-size:14px;margin-bottom:10px}
+.porque{border-left:4px solid var(--ac);padding:2px 0 2px 12px;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.tag.ok{background:var(--okb);color:var(--ok)}.tag.no{background:var(--nob);color:var(--no)}.tag.usada{background:var(--band);color:#fff}
+.aviso{background:var(--amb);color:var(--ambi);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:14.5px}
+.erro{background:var(--nob);color:var(--no);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:14.5px}
+.matriz td,.matriz th{text-align:center}.matriz th:first-child,.matriz td:first-child{text-align:left}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+dl{margin:0}dt{font-weight:700;margin-top:10px}dd{margin:2px 0 0}
+ol.hier li{margin:6px 0}
+.rodape{margin-top:40px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+@media print{header,.abas,.acoes,#entradas,.info{display:none}.grade{display:block}#resultado{position:static}}
+</style></head>
+<body>
+<header>
+<h1>Calculadora de idade gestacional</h1>
+<p>Preencha o que tiver: a calculadora compara as informações, mostra quais concordam e qual idade usar no ultrassom, com o motivo.</p>
+<p class="marca">Linhares Soluções Digitais</p>
+</header>
+<main>
+<div class="grade">
+<section class="cartao" id="entradas" aria-label="Dados">
+  <div class="linha">
+    <div class="curto" style="flex:1 1 200px!important"><label for="exame">Data do ultrassom que será feito</label><input type="date" id="exame"></div>
+  </div>
+  <p class="mut">Nenhuma aba é obrigatória. Preencha as que tiver, em qualquer ordem.</p>
+
+  <div class="abas" role="tablist" aria-label="Fontes da idade gestacional">
+    <button role="tab" id="t-referida" aria-controls="p-referida" aria-selected="true"><span class="num">1</span>Idade referida</button>
+    <button role="tab" id="t-consulta" aria-controls="p-consulta" aria-selected="false"><span class="num">2</span>Última consulta</button>
+    <button role="tab" id="t-dum" aria-controls="p-dum" aria-selected="false"><span class="num">3</span>DUM</button>
+    <button role="tab" id="t-us" aria-controls="p-us" aria-selected="false"><span class="num">4</span>Primeiro ultrassom</button>
+    <button role="tab" id="t-dpp" aria-controls="p-dpp" aria-selected="false"><span class="num">5</span>DPP</button>
+  </div>
+
+  <div class="painel" role="tabpanel" id="p-referida" aria-labelledby="t-referida">
+    <h3>Idade referida pela paciente</h3>
+    <p class="mut">Quantas semanas a paciente diz que está, no dia do exame.</p>
+    <div class="linha"><div class="curto"><label for="ref-sem">Semanas</label><input type="text" inputmode="numeric" id="ref-sem"></div><div class="curto"><label for="ref-dias">Dias</label><input type="text" inputmode="numeric" id="ref-dias" placeholder="0"></div></div>
+  </div>
+
+  <div class="painel" role="tabpanel" id="p-consulta" aria-labelledby="t-consulta" hidden>
+    <h3>Última consulta de pré-natal</h3>
+    <p class="mut">A data da consulta e a idade gestacional anotada naquele dia.</p>
+    <div class="linha"><div><label for="con-data">Data da consulta</label><input type="date" id="con-data"></div></div>
+    <div class="linha"><div class="curto"><label for="con-sem">Semanas</label><input type="text" inputmode="numeric" id="con-sem"></div><div class="curto"><label for="con-dias">Dias</label><input type="text" inputmode="numeric" id="con-dias" placeholder="0"></div></div>
+  </div>
+
+  <div class="painel" role="tabpanel" id="p-dum" aria-labelledby="t-dum" hidden>
+    <h3>Data da última menstruação (DUM)</h3>
+    <div class="linha"><div><label for="dum-data">Primeiro dia da última menstruação</label><input type="date" id="dum-data"></div></div>
+    <div class="checks">
+      <p class="mut" style="margin-bottom:2px">A DUM só é confiável se tudo abaixo estiver certo:</p>
+      <label><input type="checkbox" id="dum-certeza" checked>A paciente tem certeza da data</label>
+      <label><input type="checkbox" id="dum-ciclos" checked>Ciclos menstruais regulares</label>
+      <label><input type="checkbox" id="dum-hormonio" checked>Sem anticoncepcional hormonal nos 3 meses anteriores</label>
+      <label><input type="checkbox" id="dum-amament" checked>Sem amamentação, parto ou aborto recentes</label>
+    </div>
+  </div>
+
+  <div class="painel" role="tabpanel" id="p-us" aria-labelledby="t-us" hidden>
+    <h3>Primeiro ultrassom da gestação</h3>
+    <p class="mut">O mais precoce que a paciente tiver. Informe a idade do laudo ou o CCN (o CCN tem prioridade só quando a idade não é preenchida).</p>
+    <div class="linha"><div><label for="us-data">Data do ultrassom</label><input type="date" id="us-data"></div></div>
+    <div class="linha"><div class="curto"><label for="us-sem">Semanas</label><input type="text" inputmode="numeric" id="us-sem"></div><div class="curto"><label for="us-dias">Dias</label><input type="text" inputmode="numeric" id="us-dias" placeholder="0"></div>
+    <div class="curto"><label for="us-ccn">ou CCN (mm)</label><input type="text" inputmode="decimal" id="us-ccn"></div></div>
+    <p class="dica" id="us-ccn-ig"></p>
+  </div>
+
+  <div class="painel" role="tabpanel" id="p-dpp" aria-labelledby="t-dpp" hidden>
+    <h3>Data provável do parto (DPP)</h3>
+    <p class="mut">A DPP anotada na caderneta da gestante ou no cartão de pré-natal.</p>
+    <div class="linha"><div><label for="dpp-data">DPP</label><input type="date" id="dpp-data"></div></div>
+  </div>
+
+  <div class="acoes">
+    <button type="button" class="btn" id="limpar">Limpar tudo</button>
+    <button type="button" class="btn" id="imprimir">Imprimir resultado</button>
+  </div>
+</section>
+
+<section class="cartao" id="resultado" aria-live="polite" aria-label="Resultado">
+  <p class="vazio">Preencha pelo menos uma das abas para ver a idade gestacional.</p>
+</section>
+</div>
+
+<div class="info">
+<h2 id="hierarquia">Qual idade usar: a ordem das fontes</h2>
+<ol class="hier">
+  <li><strong>Ultrassom de 1º trimestre</strong> (até 13 semanas e 6 dias, pelo CCN) é a forma mais precisa de datar a gestação. Se a DUM for confiável e concordar com ele, mantém-se a DUM; se não concordar, vale o ultrassom.</li>
+  <li><strong>Ultrassom de 2º trimestre</strong> (14 a 27 semanas) segue a mesma regra, com tolerância maior. Até 21 semanas e 6 dias ainda permite datação adequada.</li>
+  <li><strong>DUM confiável sem ultrassom</strong>, ou <strong>ultrassom de 3º trimestre</strong>: a datação é considerada <em>subótima</em>. O ultrassom de 3º trimestre tem erro de até 3 semanas.</li>
+  <li><strong>DPP da caderneta</strong>: reflete uma datação feita antes (geralmente pela DUM ou pelo primeiro ultrassom), mas sem mostrar de onde veio.</li>
+  <li><strong>Idade da última consulta</strong>: também reflete a datação do pré-natal, mas está sujeita a erros de cálculo e de anotação.</li>
+  <li><strong>Idade referida pela paciente</strong>: só uma aproximação.</li>
+</ol>
+<p>A DPP, a consulta e a idade referida nunca mudam uma datação feita por DUM ou ultrassom. Elas entram na comparação para mostrar se há erro de anotação.</p>
+
+<h3>Quando usar a DUM e quando usar o ultrassom</h3>
+<p>A DUM é mantida quando é confiável <strong>e</strong> a diferença para o primeiro ultrassom não passa do limite da tabela. Se passar, ou se a DUM não for confiável, a idade gestacional é a do ultrassom. A tabela é do Colégio Americano de Obstetras e Ginecologistas (ACOG).</p>
+<table>
+<thead><tr><th>Idade gestacional no primeiro ultrassom</th><th>Método</th><th>Usar o ultrassom se a diferença for maior que</th></tr></thead>
+<tbody>
+<tr><td>Até 8 semanas e 6 dias</td><td>CCN</td><td>5 dias</td></tr>
+<tr><td>9 semanas a 13 semanas e 6 dias</td><td>CCN</td><td>7 dias</td></tr>
+<tr><td>14 semanas a 15 semanas e 6 dias</td><td>DBP, CC, CA, CF</td><td>7 dias</td></tr>
+<tr><td>16 semanas a 21 semanas e 6 dias</td><td>DBP, CC, CA, CF</td><td>10 dias</td></tr>
+<tr><td>22 semanas a 27 semanas e 6 dias</td><td>DBP, CC, CA, CF</td><td>14 dias</td></tr>
+<tr><td>28 semanas ou mais</td><td>DBP, CC, CA, CF</td><td>21 dias</td></tr>
+</tbody></table>
+<p class="mut" style="margin-top:8px">Depois de definida no início do pré-natal, a idade gestacional não deve ser mudada por ultrassons posteriores: diferenças na biometria tardia indicam alteração do crescimento, não erro de datação. Quando nenhuma das duas fontes comparadas é o ultrassom, a calculadora considera concordantes as diferenças de até 7 dias.</p>
+
+<h2 id="siglas">O que significam as siglas</h2>
+<dl>
+<dt>IG — idade gestacional</dt><dd>Tempo de gestação em semanas e dias, contado a partir do primeiro dia da última menstruação (mesmo quando é calculada pelo ultrassom). Ex.: 12s3d = 12 semanas e 3 dias.</dd>
+<dt>DUM — data da última menstruação</dt><dd>O <strong>primeiro dia</strong> da última menstruação antes da gestação.</dd>
+<dt>DPP — data provável do parto</dt><dd>Data em que a gestação completa 40 semanas: DUM + 280 dias (regra de Naegele).</dd>
+<dt>US / USG — ultrassom, ultrassonografia</dt><dd>Exame de imagem que mede o embrião ou o feto.</dd>
+<dt>CCN — comprimento cabeça-nádega</dt><dd>Medida do embrião/feto da cabeça às nádegas, usada para datar até cerca de 14 semanas. A calculadora converte CCN em idade pela fórmula de Robinson.</dd>
+<dt>DBP, CC, CA, CF</dt><dd>Diâmetro biparietal, circunferência cefálica, circunferência abdominal e comprimento do fêmur: medidas que estimam a idade a partir de 14 semanas.</dd>
+<dt>ACOG</dt><dd>American College of Obstetricians and Gynecologists, autor da regra de datação usada aqui.</dd>
+<dt>Datação subótima</dt><dd>Gestação sem ultrassom até 21 semanas e 6 dias confirmando ou corrigindo a idade. A idade é menos segura e isso deve ser considerado em decisões como a data do parto.</dd>
+</dl>
+
+<h2 id="onde">Como conseguir cada informação</h2>
+<details open><summary>1. Idade referida</summary><p>Pergunte à paciente quantas semanas ela acha que está. Muitas respondem em meses: 1 mês corresponde a cerca de 4 semanas e meia. É a informação menos confiável.</p></details>
+<details><summary>2. Última consulta</summary><p>Está na caderneta da gestante ou no cartão de pré-natal, na folha das consultas: anote a <strong>data da consulta</strong> e a <strong>IG escrita naquele dia</strong>. Também pode estar em receitas, pedidos de exame ou no prontuário da unidade.</p></details>
+<details><summary>3. DUM</summary><p>Pergunte: “Qual foi o <strong>primeiro dia</strong> da sua última menstruação?”. Também costuma estar na primeira página da caderneta. Confirme se ela tem certeza da data, se os ciclos eram regulares, se usava anticoncepcional hormonal (pílula, injeção, implante, DIU hormonal) e se estava amamentando ou teve parto ou aborto recente. Se algum desses pontos falhar, a DUM é considerada incerta.</p></details>
+<details><summary>4. Primeiro ultrassom</summary><p>Peça o laudo do ultrassom <strong>mais antigo</strong> da gestação (o transvaginal do início, de preferência). Anote a <strong>data do exame</strong> e a <strong>idade gestacional</strong> que o laudo deu naquele dia, ou o <strong>CCN</strong> em milímetros. Não use a “idade atual” calculada em laudos posteriores.</p></details>
+<details><summary>5. DPP</summary><p>Costuma estar na primeira página da caderneta da gestante, no cartão de pré-natal ou no primeiro ultrassom (“data provável do parto”).</p></details>
+
+<h2>Referências</h2>
+<ul class="mut">
+<li>ACOG Committee Opinion nº 700: Methods for Estimating the Due Date. Obstet Gynecol 2017;129:e150–4.</li>
+<li>ISUOG Practice Guidelines: performance of first-trimester fetal ultrasound scan. Ultrasound Obstet Gynecol 2013;41:102–113.</li>
+<li>Robinson HP, Fleming JE. A critical evaluation of sonar “crown-rump length” measurements. Br J Obstet Gynaecol 1975;82:702–10.</li>
+</ul>
+<p class="rodape">Ferramenta de apoio para profissionais de saúde; não substitui a avaliação clínica. Nada do que é digitado sai do seu navegador. Linhares Soluções Digitais.</p>
+</div>
+</main>
+<script src="motor.js"></script>
+<script src="tela.js"></script>
+</body></html>
