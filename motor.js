@@ -232,11 +232,11 @@
 
     /* ---------- janelas dos exames ----------
        [nome, início, fim, ideal] em dias de gestação.
-       Morfológico 1º tri: 11s0d–13s6d (CCN 45–84 mm; FMF/ISUOG).
+       Morfológico 1º tri: 11s0d–13s6d (CCN 45–84 mm; FMF/ISUOG), ideal 13 semanas.
        Morfológico 2º tri: 20s0d–24s6d, ideal 22 semanas (prática brasileira).
        Ecocardiograma fetal: 24s0d–28s6d, ideal 26 semanas (prática brasileira). */
     const EXAMES = [
-        ["Morfológico de 1º trimestre", 77, 13 * 7 + 6, null],
+        ["Morfológico de 1º trimestre", 77, 13 * 7 + 6, 91],
         ["Morfológico de 2º trimestre", 140, 24 * 7 + 6, 154],
         ["Ecocardiograma fetal", 168, 28 * 7 + 6, 182]
     ];
