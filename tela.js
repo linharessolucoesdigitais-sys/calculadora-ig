@@ -82,6 +82,7 @@
         celulas.forEach((c, i) => {
             c.classList.remove("agora", "passou", "futuro");
             if (jan) c.classList.add(jan[i].situacao);
+            c.closest("tr").classList.toggle("agora", !!jan && jan[i].situacao === "agora");
             c.textContent = jan ? `de ${M.dataBR(jan[i].inicio)} a ${M.dataBR(jan[i].fim)}` + (jan[i].situacao === "passou" ? " (encerrada)" : jan[i].situacao === "agora" ? " (em janela agora)" : "") : "—";
         });
         if (!r.escolha) {
