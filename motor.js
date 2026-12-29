@@ -101,12 +101,17 @@
         const igRef = lerIg(r.sem, r.dias, NOMES.referida, erros);
         if (igRef != null) add("referida", igRef);
 
+        // data de hoje (para barrar datas no futuro); entrada.hoje permite testar
+        const hoje = paraDia(entrada.hoje) ?? (() => { const d = new Date(); return paraDia(new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10)); })();
+        const FUT = " não pode ser depois de hoje (" + dataBR(hoje) + ").";
+
         // 2. última consulta
         const c = entrada.consulta || {};
         const dc = paraDia(c.data), igC = lerIg(c.sem, c.dias, NOMES.consulta, erros);
         if (c.data && dc === null) erros.push("Última consulta: data inválida.");
         else if (dc !== null && igC != null) {
-            if (dc > exame) erros.push("Última consulta: a data é posterior ao exame.");
+            if (dc > hoje) erros.push("Última consulta: a data" + FUT);
+            else if (dc > exame) erros.push("Última consulta: a data é posterior ao exame.");
             else add("consulta", igC + (exame - dc), { data: dc, igNaData: igC });
         } else if ((dc !== null) !== (igC != null) && igC !== undefined) erros.push("Última consulta: preencha a data e a idade gestacional daquele dia.");
 
@@ -120,7 +125,8 @@
             if (m.ciclos === false) motivos.push("ciclos irregulares");
             if (m.hormonio === true) motivos.push("uso de anticoncepcional hormonal nos 3 meses anteriores");
             if (m.amamentando === true) motivos.push("amamentação ou parto/aborto recente");
-            if (dd > exame) erros.push("DUM: a data é posterior ao exame.");
+            if (dd > hoje) erros.push("DUM: a data" + FUT);
+            else if (dd > exame) erros.push("DUM: a data é posterior ao exame.");
             else add("dum", exame - dd, { data: dd, confiavel: motivos.length === 0, motivos });
         }
 
@@ -136,6 +142,7 @@
                 else { igU = igPelaCcn(ccn); pelaCcn = true; }
             }
             if (igU == null) { if (igU === null && ccn === null) erros.push("Primeiro ultrassom: informe a idade gestacional do laudo ou o CCN."); }
+            else if (du > hoje) erros.push("Primeiro ultrassom: a data" + FUT);
             else if (du > exame) erros.push("Primeiro ultrassom: a data é posterior ao exame.");
             else add("us", igU + (exame - du), { data: du, igNaData: igU, pelaCcn, ccn: pelaCcn ? ccn : null, trimestre: trimestreUs(igU), limite: limiteAcog(igU) });
         } else if (numero(u.sem) !== null || numero(u.ccn) !== null) erros.push("Primeiro ultrassom: informe a data em que foi feito.");

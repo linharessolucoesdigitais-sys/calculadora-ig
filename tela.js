@@ -129,6 +129,8 @@
 
     /* ---------- eventos ---------- */
     $("exame").value = hoje();
+    // datas que já aconteceram não podem ser no futuro (a DPP fica livre)
+    ["con-data", "dum-data", "us-data"].forEach(id => $(id).max = hoje());
     document.addEventListener("input", mostrar);
     document.addEventListener("change", mostrar);
     $("limpar").addEventListener("click", () => {
