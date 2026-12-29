@@ -50,9 +50,10 @@
         return isFinite(x) ? x : NaN;
     };
 
-    /* CCN (mm) → IG em dias: Robinson & Fleming 1975 (fórmula recomendada pela ISUOG/BMUS) */
+    /* CCN (mm) → IG em dias: Robinson & Fleming 1975 com a correção de 1,037 (versão usada pela FMF
+       e pelo Fetalis: Morfo 1, Gestação Inicial, riscos). */
     function igPelaCcn(ccn) {
-        return Math.round(8.052 * Math.sqrt(ccn) + 23.73);
+        return Math.round(8.052 * Math.sqrt(1.037 * ccn) + 23.73);
     }
 
     /* limite de diferença DUM x US (dias), pela IG do US (ACOG CO 700) */
