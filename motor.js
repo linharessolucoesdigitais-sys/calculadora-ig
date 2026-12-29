@@ -234,11 +234,13 @@
        [nome, início, fim, ideal] em dias de gestação.
        Morfológico 1º tri: 11s0d–13s6d (CCN 45–84 mm; FMF/ISUOG), ideal 13 semanas.
        Morfológico 2º tri: 20s0d–24s6d, ideal 22 semanas (prática brasileira).
-       Ecocardiograma fetal: 24s0d–28s6d, ideal 26 semanas (prática brasileira). */
+       Ecocardiograma fetal: 24s0d–28s6d, ideal 26 semanas (prática brasileira).
+       Ultrassom 3D: 26s0d–30s6d, ideal 28 semanas (prática dos serviços). */
     const EXAMES = [
         ["Morfológico de 1º trimestre", 77, 13 * 7 + 6, 91],
         ["Morfológico de 2º trimestre", 140, 24 * 7 + 6, 154],
-        ["Ecocardiograma fetal", 168, 28 * 7 + 6, 182]
+        ["Ecocardiograma fetal", 168, 28 * 7 + 6, 182],
+        ["Ultrassom 3D", 182, 30 * 7 + 6, 196]
     ];
     function janelas(ig, exame) {
         return EXAMES.map(([nome, ini, fim, ideal]) => {
