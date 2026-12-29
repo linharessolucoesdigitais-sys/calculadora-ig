@@ -80,6 +80,8 @@
         const celulas = document.querySelectorAll(".datas-exame");
         const jan = r.escolha ? M.janelas(r.resultado.ig, r.exame) : null;
         celulas.forEach((c, i) => {
+            c.classList.remove("agora", "passou", "futuro");
+            if (jan) c.classList.add(jan[i].situacao);
             c.textContent = jan ? `de ${M.dataBR(jan[i].inicio)} a ${M.dataBR(jan[i].fim)}` + (jan[i].situacao === "passou" ? " (encerrada)" : jan[i].situacao === "agora" ? " (em janela agora)" : "") : "—";
         });
         if (!r.escolha) {
@@ -111,7 +113,7 @@
 
         const exames = M.janelas(R.ig, r.exame);
         const ROT = { agora: "agora", futuro: "próximo", passou: "passou" };
-        const blocoExames = `<div class="exames"><h3>Exames</h3><ul>${exames.map(x => `<li><span class="st ${x.situacao}">${ROT[x.situacao]}</span><strong>${esc(x.nome)}</strong> <span class="mut">(${x.faixa})</span><br>${esc(x.texto)}</li>`).join("")}</ul></div>`;
+        const blocoExames = `<div class="exames"><h3>Exames</h3><ul>${exames.map(x => `<li class="${x.situacao}"><span class="st ${x.situacao}">${ROT[x.situacao]}</span><strong>${esc(x.nome)}</strong> <span class="mut">(${x.faixa})</span><br>${esc(x.texto)}</li>`).join("")}</ul></div>`;
 
         out.innerHTML = erros + blocoExames +
             `<p class="mut" style="margin:0">Idade gestacional no exame de ${M.dataBR(r.exame)}</p>` +

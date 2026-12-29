@@ -11,7 +11,7 @@
 /* Identidade visual CUTO (Clínica de Ultrassonografia Toledo): #0D3832 verde principal, #F2F0EA off-white,
    #1F6A57 verde secundário, #C9A246 dourado (só detalhes), #C62828 vermelho (só alertas), #5FA38C verde glow, #071411.
    Títulos Cormorant Garamond, corpo Manrope. Logotipo só em fundo claro; em fundo escuro, só o símbolo. */
-:root{--verde:#0D3832;--off:#F2F0EA;--verde2:#1F6A57;--ouro:#C9A246;--verm:#C62828;--glow:#5FA38C;--deep:#071411;
+:root{--verde:#0D3832;--off:#F2F0EA;--verde2:#1F6A57;--ouro:#C9A246;--verm:#C62828;--laranja:#D96C00;--glow:#5FA38C;--deep:#071411;
 --bg:#F2F0EA;--card:#fff;--ink:#0D3832;--mut:#4d625d;--line:#d9d6cc;--ac:#1F6A57;--soft:#F2F0EA;
 --ok:#1F6A57;--okb:#e1efe9;--no:#C62828;--nob:#fbe7e6;--amb:#fbf3df;--ambi:#6b5414}
 *{box-sizing:border-box;min-width:0}
@@ -55,7 +55,9 @@ input[type=checkbox]{accent-color:var(--verde2)}
 .exames h3{margin:0 0 6px;font-size:15px}
 .exames ul{list-style:none;margin:0;padding:0}.exames li{padding:6px 0;border-top:1px solid var(--line);font-size:14.5px}.exames li:first-child{border-top:0}
 .exames .st{display:inline-block;min-width:78px;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;margin-right:8px;text-align:center}
-.st.agora{background:var(--verde);color:var(--off)}.st.futuro{background:#fff;color:var(--verde);border:1px solid var(--line)}.st.passou{background:#e6e3da;color:var(--mut)}
+.st.agora{background:var(--laranja);color:#fff}.st.futuro{background:#fff;color:var(--verde);border:1px solid var(--line)}.st.passou{background:var(--verm);color:#fff}
+.exames li.agora,.datas-exame.agora{color:var(--laranja);font-weight:600}.exames li.passou,.datas-exame.passou{color:var(--verm);font-weight:600}
+.exames li.agora strong,.exames li.passou strong{color:inherit}
 .dica{font-size:14px;color:var(--mut);margin:6px 0 0}
 #resultado{position:sticky;top:12px}
 .vazio{color:var(--mut)}
